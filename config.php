@@ -6,30 +6,16 @@ $db   = getenv('DB_DATABASE') ?: 'filmvault';
 $user = getenv('DB_USERNAME') ?: 'root';
 $pass = getenv('DB_PASSWORD') ?: '';
 
-$conn = mysqli_init();
+$dsn = "mysql:host={$host};port={$port};dbname={$db};charset=utf8mb4";
 
-mysqli_ssl_set(
-    $conn,
-    null,
-    null,
-    '/etc/ssl/certs/ca-certificates.crt',
-    null,
-    null
-);
+$options = [
+    PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION,
+    PDO::ATTR_DEFAULT_FETCH_MODE => PDO::FETCH_ASSOC,
+    PDO::MYSQL_ATTR_SSL_CA => '/etc/ssl/certs/ca-certificates.crt',
+];
 
-mysqli_real_connect(
-    $conn,
-    $host,
-    $user,
-    $pass,
-    $db,
-    (int)$port,
-    null,
-    MYSQLI_CLIENT_SSL
-);
-
-if (!$conn || $conn->connect_errno) {
-    die("Błąd połączenia z bazą danych: " . $conn->connect_error);
+try {
+    $pdo = new PDO($dsn, $user, $pass, $options);
+} catch (PDOException $e) {
+    die("Błąd połączenia z bazą danych: " . $e->getMessage());
 }
-
-$conn->set_charset("utf8mb4");
