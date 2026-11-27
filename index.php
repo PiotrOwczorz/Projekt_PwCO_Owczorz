@@ -1,10 +1,6 @@
 <?php
 require_once __DIR__ . '/config.php';
 
-} catch (PDOException $e) {
-    echo "Błąd SQL: " . $e->getMessage();
-}
-
 $search = trim($_GET['search'] ?? '');
 if ($search !== '') {
     $stmt = $pdo->prepare("SELECT f.*, g.nazwa AS gatunek FROM filmy f LEFT JOIN gatunki g ON g.id=f.gatunek_id
