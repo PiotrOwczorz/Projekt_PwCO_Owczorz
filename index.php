@@ -1,38 +1,6 @@
 <?php
 require_once __DIR__ . '/config.php';
 
-echo "<pre>";
-echo "DB_HOST: " . getenv('DB_HOST') . "\n";
-echo "DB_DATABASE: " . getenv('DB_DATABASE') . "\n";
-echo "DB_USERNAME: " . getenv('DB_USERNAME') . "\n";
-echo "</pre>";
-
-echo "<pre>";
-
-try {
-    $test = $pdo->query("SELECT COUNT(*) FROM filmy");
-    echo "Liczba filmów widoczna przez PHP: " . $test->fetchColumn() . "\n";
-} catch (PDOException $e) {
-    echo "Błąd SQL: " . $e->getMessage() . "\n";
-}
-
-echo "</pre>";
-
-try {
-    $test = $pdo->query("
-        SELECT f.*, g.nazwa AS gatunek
-        FROM filmy f
-        LEFT JOIN gatunki g ON g.id = f.gatunek_id
-        ORDER BY f.id DESC
-    ");
-
-    $testFilmy = $test->fetchAll();
-
-    echo "<pre>";
-    echo "Liczba rekordów po JOIN: " . count($testFilmy) . "\n";
-    print_r($testFilmy);
-    echo "</pre>";
-
 } catch (PDOException $e) {
     echo "Błąd SQL: " . $e->getMessage();
 }
