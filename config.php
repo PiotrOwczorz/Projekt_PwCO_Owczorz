@@ -6,11 +6,11 @@ function env(string $name, string $default = ''): string {
     return ($value === false || $value === '') ? $default : $value;
 }
 
-$host = env('DB_HOST', '127.0.0.1');
-$db   = env('DB_DATABASE', 'filmvault');
-$user = env('DB_USERNAME', 'root');
-$pass = env('DB_PASSWORD', '');
-$port = env('DB_PORT', '3306');
+$host = getenv('DB_HOST');
+$port = getenv('DB_PORT');
+$db   = getenv('DB_DATABASE');
+$user = getenv('DB_USERNAME');
+$pass = getenv('DB_PASSWORD');
 
 try {
     $pdo = new PDO(
