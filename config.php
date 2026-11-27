@@ -1,38 +1,35 @@
 <?php
-declare(strict_types=1);
 
-function env(string $name, string $default = ''): string {
-    $value = getenv($name);
-    return ($value === false || $value === '') ? $default : $value;
+$host = getenv('DB_HOST') ?: 'localhost';
+$port = getenv('DB_PORT') ?: '3306';
+$db   = getenv('DB_DATABASE') ?: 'filmvault';
+$user = getenv('DB_USERNAME') ?: 'root';
+$pass = getenv('DB_PASSWORD') ?: '';
+
+$conn = mysqli_init();
+
+mysqli_ssl_set(
+    $conn,
+    NULL,
+    NULL,
+    NULL,
+    NULL,
+    NULL
+);
+
+mysqli_real_connect(
+    $conn,
+    $host,
+    $user,
+    $pass,
+    $db,
+    (int)$port,
+    NULL,
+    MYSQLI_CLIENT_SSL
+);
+
+if (!$conn || $conn->connect_errno) {
+    die("Błąd połączenia z bazą danych: " . mysqli_connect_error());
 }
 
-$host = getenv('DB_HOST');
-$port = getenv('DB_PORT');
-$db   = getenv('DB_DATABASE');
-$user = getenv('DB_USERNAME');
-$pass = getenv('DB_PASSWORD');
-
-try {
-    $pdo = new PDO(
-        "mysql:host={$host};port={$port};dbname={$db};charset=utf8mb4",
-        $user,
-        $pass,
-        [
-            PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION,
-            PDO::ATTR_DEFAULT_FETCH_MODE => PDO::FETCH_ASSOC,
-            PDO::ATTR_EMULATE_PREPARES => false
-        ]
-    );
-} catch (PDOException $e) {
-    http_response_code(500);
-    exit('<h1>Błąd połączenia z bazą</h1><p>Sprawdź ustawienia DB_HOST, DB_DATABASE, DB_USERNAME i DB_PASSWORD w konfiguracji aplikacji.</p>');
-}
-
-function h(mixed $value): string {
-    return htmlspecialchars((string)$value, ENT_QUOTES, 'UTF-8');
-}
-
-function redirect(string $url): never {
-    header("Location: $url");
-    exit;
-}
+$conn->set_charset("utf8mb4");
