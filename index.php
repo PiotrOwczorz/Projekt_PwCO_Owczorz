@@ -18,6 +18,25 @@ try {
 
 echo "</pre>";
 
+try {
+    $test = $pdo->query("
+        SELECT f.*, g.nazwa AS gatunek
+        FROM filmy f
+        LEFT JOIN gatunki g ON g.id = f.gatunek_id
+        ORDER BY f.id DESC
+    ");
+
+    $testFilmy = $test->fetchAll();
+
+    echo "<pre>";
+    echo "Liczba rekordów po JOIN: " . count($testFilmy) . "\n";
+    print_r($testFilmy);
+    echo "</pre>";
+
+} catch (PDOException $e) {
+    echo "Błąd SQL: " . $e->getMessage();
+}
+
 $search = trim($_GET['search'] ?? '');
 if ($search !== '') {
     $stmt = $pdo->prepare("SELECT f.*, g.nazwa AS gatunek FROM filmy f LEFT JOIN gatunki g ON g.id=f.gatunek_id
