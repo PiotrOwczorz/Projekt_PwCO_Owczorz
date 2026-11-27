@@ -1,6 +1,12 @@
 <?php
 require_once __DIR__ . '/config.php';
 
+echo "<pre>";
+echo "DB_HOST: " . getenv('DB_HOST') . "\n";
+echo "DB_DATABASE: " . getenv('DB_DATABASE') . "\n";
+echo "DB_USERNAME: " . getenv('DB_USERNAME') . "\n";
+echo "</pre>";
+
 $search = trim($_GET['search'] ?? '');
 if ($search !== '') {
     $stmt = $pdo->prepare("SELECT f.*, g.nazwa AS gatunek FROM filmy f LEFT JOIN gatunki g ON g.id=f.gatunek_id
