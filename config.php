@@ -6,30 +6,10 @@ $db   = getenv('DB_DATABASE') ?: 'filmvault';
 $user = getenv('DB_USERNAME') ?: 'root';
 $pass = getenv('DB_PASSWORD') ?: '';
 
-$conn = mysqli_init();
+$conn = new mysqli($host, $user, $pass, $db, $port);
 
-mysqli_ssl_set(
-    $conn,
-    NULL,
-    NULL,
-    NULL,
-    NULL,
-    NULL
-);
-
-mysqli_real_connect(
-    $conn,
-    $host,
-    $user,
-    $pass,
-    $db,
-    (int)$port,
-    NULL,
-    MYSQLI_CLIENT_SSL
-);
-
-if (!$conn || $conn->connect_errno) {
-    die("Błąd połączenia z bazą danych: " . mysqli_connect_error());
+if ($conn->connect_error) {
+    die("Błąd połączenia z bazą danych: " . $conn->connect_error);
 }
 
 $conn->set_charset("utf8mb4");
