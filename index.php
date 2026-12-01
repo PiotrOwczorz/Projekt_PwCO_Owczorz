@@ -29,7 +29,7 @@ $filmy = $stmt->fetchAll();
   <section class="hero">
     <div>
       <p class="eyebrow">AZURE CRUD • PHP + MYSQL</p>
-      <h1>Biblioteka filmów</h1>
+      <h1>Biblioteka filmów..</h1>
       <p></p>
     </div>
     <div class="badge">● Online ready</div>
