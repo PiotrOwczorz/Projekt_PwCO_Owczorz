@@ -30,7 +30,7 @@ $filmy = $stmt->fetchAll();
     <div>
       <p class="eyebrow">AZURE CRUD • PHP + MYSQL</p>
       <h1>Biblioteka filmów</h1>
-      <p>Zarządzaj filmami w prostej aplikacji CRUD wdrażanej automatycznie przez GitHub Actions.</p>
+      <p></p>
     </div>
     <div class="badge">● Online ready</div>
   </section>
